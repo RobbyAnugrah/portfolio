@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { CosmicObjects } from './CosmicObjects';
 
 interface Star {
   x: number;
@@ -192,6 +193,9 @@ export function SpaceBackground() {
 
       {/* Interactive starfield & shooting stars canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
+
+      {/* Floating astronaut & planets */}
+      <CosmicObjects />
     </div>
   );
 }
