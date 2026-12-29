@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-cosmos: #030408;
+  --color-nebula: #070b14;
+  --color-accent: #2c67ed;
+  --color-accent-glow: #4b83ff;
+}
+
+@layer base {
+  html {
+    background-color: #030408;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #030408;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #030408;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(44, 103, 237, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(44, 103, 237, 0.65);
+}
+
+/* Subtle cosmic noise texture for depth */
+.cosmic-surface {
+  background: linear-gradient(
+    180deg,
+    rgba(13, 18, 30, 0.72) 0%,
+    rgba(7, 10, 18, 0.88) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.06);
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 8s ease-in-out infinite;
+}
